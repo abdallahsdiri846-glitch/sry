@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Memory Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fdf6f9, #f3e8ff);
+      overflow-x: hidden;
+      text-align: center;
+    }
+    .fade-hidden { opacity:0; pointer-events:none; transition:opacity 1s ease; }
+    .fade-visible { opacity:1; pointer-events:auto; transition:opacity 1s ease; }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #f472b6;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity:1; }
+      100% { transform: translateY(-800px) scale(0.5); opacity:0; }
+    }
+    .roulette-wheel {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 8px solid #c084fc;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:bold; color:#6b21a8;
+      transition: transform 3s ease-out;
+    }
+    #div{
+        width: 50%;
+        
+    }
+    .confetti {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: #f472b6;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); opacity:0; }
+    }
+    
+  </style>
+</head>
+<body class="relative min-h-screen font-sans text-gray-800">
+
+  <!-- Floating Hearts Background -->
+  <div id="hearts-container" class="absolute inset-0 pointer-events-none"></div>
+
+  <!-- Page 1: Security Gate -->
+  <div id="page1" class="fade-visible flex flex-col md:flex-row items-center justify-center min-h-screen p-8">
+    <!-- Left Column -->
+    <div class="bg-white shadow-lg rounded-xl p-8 max-w-md w-full mb-8 md:mb-0">
+      <h2 class="text-2xl font-bold mb-4">🔒 The Memory Vault... Code of Our Future?</h2>
+      <p class="mb-4">A7ssn nhar fi 7yeti? 🥺💗</p>
+      <input id="codeInput" type="text" placeholder="Enter code..." class="w-full border rounded p-2 mb-4"/>
+      <button id="submitCode" class="w-full bg-pink-400 text-white rounded p-2 hover:bg-pink-500 transition">Unlock</button>
+      <p id="feedback" class="mt-4 text-sm text-pink-600"></p>
+    </div>
+    <!-- Right Column -->
+    <div class="ml-0 md:ml-12 transform rotate-3">
+      <div class="bg-white shadow-lg p-4 rounded-lg" id="div">
+        <img src="WhatsApp Image 2026-06-18 at 10.10.52 AM.jpeg" alt="Polaroid" class="rounded-lg"/>
+      </div>
+      <div class="mt-4 bg-pink-100 text-pink-700 p-4 rounded-xl shadow relative" id="div">
+        <span>Ti chou moza w t7ibini ma n8irich ? 🙂🤦💗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Interactive Apology Dashboard -->
+  <div id="page2" class="fade-hidden min-h-screen p-8 space-y-16">
+    <!-- Section A: Love-O-Meter -->
+    <section class="text-center">
+      <h2 class="text-3xl font-bold mb-6">💗 The Love-O-Meter</h2>
+      <button id="loveButton" class="text-6xl">❤️</button>
+      <div class="w-full max-w-lg mx-auto bg-gray-200 rounded-full h-6 mt-6">
+        <div id="loveProgress" class="bg-gradient-to-r from-pink-400 to-purple-400 h-6 rounded-full w-0 transition-all"></div>
+      </div>
+    </section>
+
+    <!-- Section B: Punishment Roulette -->
+    <section class="text-center">
+      <h2 class="text-3xl font-bold mb-6">🎡 Punishment Roulette Wheel</h2>
+      <div id="roulette" class="roulette-wheel">Spin Me</div>
+      <p id="rouletteResult" class="mt-4 text-lg text-pink-700"></p>
+    </section>
+
+    <!-- Section C: Why You Should Forgive Me -->
+    <section>
+      <h2 class="text-3xl font-bold mb-6 text-center">🌸 Why You Should Forgive Me</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white shadow rounded-xl p-6">Because you are my entire universe, and without you, stars lose their shine.</div>
+        <div class="bg-white shadow rounded-xl p-6">Every heartbeat whispers your name, reminding me that my soul belongs to you.</div>
+        <div class="bg-white shadow rounded-xl p-6">Our bond is sacred, fragile yet eternal, and I vow to protect it forever.</div>
+        <div class="bg-white shadow rounded-xl p-6">You are my safe place, my joy, my destiny—without you, I am incomplete.</div>
+      </div>
+    </section>
+
+    <!-- Section D: The Ultimatum -->
+    <section class="text-center">
+      <h2 class="text-3xl font-bold mb-6">⚡ The Forgiveness Trap</h2>
+      <p class="mb-4">Do you officially forgive me? 👉👈</p>
+      <div class="relative inline-block">
+        <button id="yesBtn" class="bg-pink-400 text-white rounded px-6 py-2 hover:bg-pink-500">YES ❤️</button>
+        <button id="noBtn" class="bg-gray-400 text-white rounded px-6 py-2 absolute left-24">NO 💀</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Grand Finale Modal -->
+  <div id="finaleModal" class="fixed inset-0 bg-white bg-opacity-95 flex items-center justify-center p-8 hidden overflow-y-auto">
+    <div class="max-w-2xl text-center">
+      <h2 class="text-4xl font-bold mb-6 text-pink-600">🎉 My Eternal Apology & Love</h2>
+      <p class="text-lg leading-relaxed text-gray-700 whitespace-pre-line">
+Nhar l3raftha fih... it was the most magical day of my existence. Meeting you is hands down the absolute best thing that ever happened to me in my entire life (a7la ma sarli fi 7yeti). From that moment, my heart knew it had found its home.
+
+I am deeply sorry for the recent problems, for every tear, for every doubt. Please know that none of them can ever outweigh the infinite love I carry for you. You are my miracle, my tenderness, my forever muse.
+
+I promise to protect your heart, to cherish your soul, to fight for us every single day. You are my destiny, my light, my everything. Forgive me, habibti, and let us continue writing our story together—hand in hand, heart in heart, forever.
+      </p>
+    </div>
+  </div>
+
+<script>
+  // Floating Hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    heart.innerText = "💗";
+    document.getElementById("hearts-container").appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 800);
+
+ // Security Gate Logic
+let attempts = 0;
+const codeInput = document.getElementById("codeInput");
+const feedback = document.getElementById("feedback");
+
+document.getElementById("submitCode").addEventListener("click", () => {
+  const val = codeInput.value.trim();
+  if (val === "1212") {
+    feedback.textContent = "Success! Unlocking...";
+    // Smooth fade transition
+    document.getElementById("page1").classList.replace("fade-visible", "fade-hidden");
+    document.getElementById("page2").classList.replace("fade-hidden", "fade-visible");
+  } else {
+    attempts++;
+    codeInput.classList.add("shake");
+    setTimeout(() => codeInput.classList.remove("shake"), 400);
+
+    if (attempts < 3) {
+      feedback.textContent = "Try again babyyy 🥲💗";
+    } else {
+      feedback.textContent =
+        "w9teh twldti a ji7cha 🙂🙂 (But... I still love my cute ji7cha). Hint: My best day is 12th December! Write 1212!";
+    }
+  }
+});
+  // Love-O-Meter
+  let loveProgress = 0;
+  document.getElementById("loveButton").addEventListener("click", () => {
+    if(loveProgress < 100) {
+      loveProgress += 10;
+      document.getElementById("loveProgress").style.width = loveProgress + "%";
+      if(loveProgress >= 100) {
+        // Unlock roulette and forgiveness sections automatically
+        document.getElementById("roulette").classList.add("ring-4","ring-pink-300");
+      }
+    }
+  });
+
+  // Roulette Wheel
+  const roulette = document.getElementById("roulette");
+  const outcomes = [
+    "T7kili ay sir n7b n3rfou 3lik (No secrets allowed)! 🤫🔍",
+    "Tsa7e7 3la 3a9d: No arguments mta3 2 weeks jemla! 🤐✨",
+    "No hugs and kisses for today... punishment s3iba ama lezm! 😭💔",
+    "Lezm twali t7bni akthr kol youm mili knt t7bni bih! 📈💗"
+  ];
+  roulette.addEventListener("click", () => {
+    roulette.style.transform = "rotate("+(Math.random()*2000+1000)+"deg)";
+    setTimeout(()=>{
+      const result = outcomes[Math.floor(Math.random()*outcomes.length)];
+      document.getElementById("rouletteResult").textContent = result;
+    },3000);
+  });
+
+  // Ultimatum Trap
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseenter", moveNoBtn);
+  noBtn.addEventListener("touchstart", moveNoBtn);
+  function moveNoBtn() {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random()*window.innerWidth+"px";
+    noBtn.style.top = Math.random()*window.innerHeight+"px";
+  }
+
+  // Finale Modal with Confetti
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("finaleModal").classList.remove("hidden");
+    // Confetti explosion
+    for(let i=0;i<100;i++){
+      const conf = document.createElement("div");
+      conf.className="confetti";
+      conf.style.left=Math.random()*window.innerWidth+"px";
+      conf.style.top="-10px";
+      conf.style.background = ["#f472b6","#c084fc","#facc15","#60a5fa"][Math.floor(Math.random()*4)];
+      conf.style.animationDuration = (Math.random()*2+2)+"s";
+      document.body.appendChild(conf);
+      setTimeout(()=>conf.remove(),3000);
+    }
+  });
+</script>
+</body>
+</html>
